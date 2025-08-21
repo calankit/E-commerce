@@ -1,0 +1,110 @@
+/* Sidebar Styles */
+.sidebar {
+    width: 250px;
+    background-color: #000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1040;
+    transition: transform 0.3s ease-in-out;
+}
+.sidebar .nav-link {
+    color: #fff;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+}
+.sidebar .nav-link:hover {
+    background-color: #7f33f0;
+}
+.sidebar .sidebar-header {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #fff;
+    color: white;
+}
+
+/* Base styles */
+body {
+    background-color: #f4eefa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 250px;
+    padding: 1rem;
+}
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+}
+
+/* Dashboard */
+.dashboard-title {
+    color: #6a0dad;
+    font-weight: 700;
+}
+
+/* Cards */
+.card-purple {
+    border: none;
+    color: #6a0dad;
+    box-shadow: 0 0 10px rgba(106, 13, 173, 0.2);
+    border-radius: 1rem;
+    transition: transform 0.3s ease;
+    height: 100%;
+}
+.card-purple:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(106, 13, 173, 0.4);
+}
+.card-purple .card-title {
+    font-weight: 700;
+}
+.card-purple .card-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+/* Chart Cards */
+.card-lightpurple {
+    border: none;
+    color: #611af0;
+    box-shadow: 0 0 10px rgba(147, 112, 219, 0.3);
+    border-radius: 1rem;
+    padding: 1rem;
+    transition: transform 0.3s ease;
+}
+.card-lightpurple:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(147, 112, 219, 0.5);
+}
+.card-lightpurple .card-title {
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+.chart-placeholder {
+    height: 250px;
+    display: block;
+}
+
+/* Buttons */
+.thm {
+    background-color: #6a0dad !important;
+    color: #fff !important;
+}
+.thms {
+    color: #6a0dad;
+}
+.line{
+    width: 17%;
+}

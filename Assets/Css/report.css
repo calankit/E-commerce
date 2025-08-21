@@ -1,0 +1,46 @@
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom purple scrollbar for body */
+body::-webkit-scrollbar {
+    width: 10px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #f4eefa;
+}
+
+body::-webkit-scrollbar-thumb {
+    background-color: #6a0dad;
+    border-radius: 10px;
+    border: 2px solid #f4eefa;
+}
+
+body {
+    scrollbar-width: thin;
+    scrollbar-color: #6a0dad #f4eefa;
+    background-color: #f4eefa;
+}
+
+/* Sidebar styles if needed */
+.main-content {
+    margin-left: 250px;
+    padding: 1rem;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+    }
+}
+.chart-scroll-container {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.chart-scroll-container canvas {
+    min-width: 500px; /* Adjust based on chart size */
+}
