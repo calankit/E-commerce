@@ -9,11 +9,8 @@
     <!-- Bootstrap CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-    <!-- custom css -->
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="../Assets/Css/catogry.css">
-
-    <!-- Purple Theme Styling -->
-
 </head>
 
 <body>
@@ -30,7 +27,7 @@
         <?php include("../Common/sidebar.php"); ?>
 
         <div class="container-fluid">
-            <div class="main-content shadow-sm">
+            <div class="main-content shadow-sm p-3">
                 <h3 class="fw-bold mb-4">Category Master</h3>
 
                 <!-- Category Form -->
@@ -89,9 +86,9 @@
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
-
     </div>
 
     <!-- Bootstrap JS -->
@@ -99,15 +96,21 @@
 
     <!-- Category Management Script -->
     <script>
-        // Element references
+        // === Element References ===
         const categoryForm = document.getElementById('categoryForm');
         const categoryTableBody = document.getElementById('categoryTableBody');
         const searchInput = document.getElementById('searchInput');
         const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
         const sidebarToggle = document.getElementById('toggleSidebar');
 
-        // Data
-        let categories = JSON.parse(localStorage.getItem('categories')) || [];
+        // === Data ===
+        let categories;
+        try {
+            categories = JSON.parse(localStorage.getItem('categories')) || [];
+        } catch (e) {
+            categories = [];
+            localStorage.removeItem('categories');
+        }
         let deleteIndex = null;
 
         // === Render Categories ===
@@ -120,42 +123,45 @@
             }
 
             filteredCategories.forEach((cat, index) => {
-                categoryTableBody.innerHTML += `
-                <tr>
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
                     <td>${index + 1}</td>
                     <td>${cat.name}</td>
                     <td>
-                        <button class="btn btn-sm thm text-white" onclick="confirmDelete(${index})">
+                        <button class="btn btn-sm thm text-white delete-btn">
                             <i class="bi bi-trash"></i> Delete
                         </button>
                     </td>
-                </tr>
-            `;
+                `;
+                tr.querySelector('.delete-btn').addEventListener('click', () => confirmDelete(index));
+                categoryTableBody.appendChild(tr);
             });
         }
 
-        // === Show Confirmation Modal ===
-        window.confirmDelete = function(index) {
+        // === Show Delete Modal ===
+        function confirmDelete(index) {
             deleteIndex = index;
-            const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            const deleteModalEl = document.getElementById('deleteModal');
+            const deleteModal = new bootstrap.Modal(deleteModalEl);
             deleteModal.show();
         }
 
         // === Confirm Deletion ===
-        confirmDeleteBtn.addEventListener('click', function() {
+        confirmDeleteBtn.addEventListener('click', () => {
             if (deleteIndex !== null) {
                 categories.splice(deleteIndex, 1);
                 localStorage.setItem('categories', JSON.stringify(categories));
                 renderCategories();
                 deleteIndex = null;
 
-                const modal = bootstrap.Modal.getInstance(document.getElementById('deleteModal'));
+                const modalEl = document.getElementById('deleteModal');
+                const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
                 modal.hide();
             }
         });
 
         // === Handle Form Submission ===
-        categoryForm.addEventListener('submit', function(e) {
+        categoryForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const nameInput = document.getElementById('categoryName');
             const name = nameInput.value.trim();
@@ -178,21 +184,22 @@
             renderCategories(filtered);
         });
 
-        // === Sidebar Toggle (Mobile) ===
+        // === Sidebar Toggle for Mobile ===
         if (sidebarToggle) {
-            sidebarToggle.addEventListener("click", function() {
+            sidebarToggle.addEventListener("click", () => {
                 const sidebar = document.getElementById("sidebar");
-                if (sidebar) {
-                    sidebar.classList.toggle("d-none");
-                }
+                if (sidebar) sidebar.classList.toggle("d-none");
             });
         }
 
         // === Initial Render ===
         renderCategories();
     </script>
-
-
+    <script>
+        document.getElementById("toggleSidebar").addEventListener("click", () => {
+            document.getElementById("sidebar")?.classList.toggle("d-none");
+        });
+    </script>
 
 </body>
 

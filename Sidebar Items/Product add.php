@@ -2,24 +2,23 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add New Product</title>
 
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
-
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
     <!-- Select2 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <!-- custom css -->
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="../Assets/Css/productadd.css">
 </head>
 
 <body>
-    <!-- Toggle button for mobile -->
+    <!-- Mobile Navbar Toggle -->
     <nav class="navbar navbar-light d-md-none px-3">
         <button class="btn thm" id="toggleSidebar">
             <i class="bi bi-list"></i> Menu
@@ -39,15 +38,15 @@
                         <form id="productForm">
                             <div class="mb-3">
                                 <label for="productName" class="form-label">Product Name</label>
-                                <input type="text" id="productName" class="form-control" placeholder="Enter product name" required />
+                                <input type="text" id="productName" class="form-control" placeholder="Enter product name" required>
                             </div>
 
                             <div class="mb-3">
                                 <label for="productPrice" class="form-label">Price (₹)</label>
-                                <input type="number" id="productPrice" class="form-control" placeholder="Enter product price" required min="0" step="0.01" />
+                                <input type="number" id="productPrice" class="form-control" placeholder="Enter product price" required min="0" step="0.01">
                             </div>
 
-                            <div class="mb-3 category">
+                            <div class="mb-3">
                                 <label for="productCategory" class="form-label">Category</label>
                                 <select id="productCategory" class="form-select" required>
                                     <option value="">Select Category</option>
@@ -85,28 +84,9 @@
         </div>
     </div>
 
-    <!-- Logout Modal -->
-    <div class="modal fade" id="logoutModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content rounded-3">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="logoutModalLabel">Confirm Logout</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body fw-semibold">
-                    Are you sure you want to logout?
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn thm text-light" onclick="logout()">Logout</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- JS Libraries -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     <script>
@@ -115,26 +95,20 @@
             const categorySelect = $('#productCategory');
             const categories = JSON.parse(localStorage.getItem('categories')) || [];
 
-            categorySelect.empty();
-            categorySelect.append('<option value="">Select Category</option>');
-
+            categorySelect.empty().append('<option value="">Select Category</option>');
             categories.forEach(cat => {
                 categorySelect.append(`<option value="${cat.name}">${cat.name}</option>`);
             });
 
-            categorySelect.select2({
-                placeholder: "Select Category",
-                allowClear: true,
-                width: '100%',
-                theme: "default"
-            });
+      
         }
 
-        $(document).ready(function() {
+        $(document).ready(function () {
+            // Load categories on page load
             loadCategories();
 
-            // Handle form submit
-            $('#productForm').on('submit', function(e) {
+            // Form submit
+            $('#productForm').on('submit', function (e) {
                 e.preventDefault();
 
                 const name = $('#productName').val().trim();
@@ -147,13 +121,7 @@
                     return;
                 }
 
-                const product = {
-                    id: Date.now(),
-                    name,
-                    price,
-                    category,
-                    desc
-                };
+                const product = { id: Date.now(), name, price, category, desc };
 
                 let products = JSON.parse(localStorage.getItem('products')) || [];
                 products.push(product);
@@ -163,23 +131,26 @@
                 const successModal = new bootstrap.Modal(document.getElementById('productSuccessModal'));
                 successModal.show();
 
-                // Reset form & reset Select2 dropdown
+                // Reset form & Select2
                 this.reset();
                 $('#productCategory').val(null).trigger('change');
             });
 
-            // Sidebar toggle (if your sidebar exists)
-            $('#toggleSidebar').on('click', function() {
+            // Sidebar toggle
+            $('#toggleSidebar').on('click', function () {
                 $('#sidebar').toggleClass('d-none');
+                $('body').toggleClass('sidebar-collapsed');
+
+                // Fix Select2 dropdown position
+                $('#productCategory').select2('destroy');
+                loadCategories();
             });
         });
-
-        // Logout function
-        function logout() {
-            localStorage.clear();
-            sessionStorage.clear();
-            window.location.href = "./Admin-Login/login.html";
-        }
+    </script>
+     <script>
+        document.getElementById("toggleSidebar").addEventListener("click", () => {
+            document.getElementById("sidebar")?.classList.toggle("d-none");
+        });
     </script>
 </body>
 

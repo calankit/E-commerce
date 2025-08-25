@@ -96,7 +96,7 @@
     <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
     <script>
         // ---------------------------------------
-        // 📦 Available Items (Static)
+        // Available Items (Static)
         // ---------------------------------------
         const availableItems = [{
                 itemName: "Item A",
@@ -117,12 +117,12 @@
         ];
 
         // ---------------------------------------
-        // 🗂️ Load Orders from LocalStorage
+        // Load Orders from LocalStorage
         // ---------------------------------------
         let orders = JSON.parse(localStorage.getItem("orders") || "[]");
 
         // ---------------------------------------
-        // 📋 Render Items as Checkboxes
+        // Render Items as Checkboxes
         // ---------------------------------------
         function renderItemCheckboxes() {
             const container = document.getElementById("itemCheckboxList");
@@ -138,12 +138,12 @@
         }
 
         // ---------------------------------------
-        // 📊 DataTable Instance
+        // DataTable Instance
         // ---------------------------------------
         let dataTableInstance = null;
 
         // ---------------------------------------
-        // 🧾 Render Orders in Table
+        // Render Orders in Table
         // ---------------------------------------
         function renderOrders() {
             const tbody = document.getElementById("orderTableBody");
@@ -185,7 +185,7 @@
         }
 
         // ---------------------------------------
-        // 📝 Handle Form Submission
+        // Handle Form Submission
         // ---------------------------------------
         function handleFormSubmit(e) {
             e.preventDefault();
@@ -241,7 +241,7 @@
         }
 
         // ---------------------------------------
-        // 📱 Toggle Sidebar (Mobile)
+        // Toggle Sidebar (Mobile)
         // ---------------------------------------
         function handleSidebarToggle() {
             const sidebar = document.getElementById("sidebar");
@@ -249,7 +249,7 @@
         }
 
         // ---------------------------------------
-        // 🚀 DOM Ready
+        // DOM Ready
         // ---------------------------------------
         document.addEventListener("DOMContentLoaded", () => {
             renderItemCheckboxes();
@@ -260,6 +260,11 @@
 
             // Sidebar toggle handler
             document.getElementById("toggleSidebar").addEventListener("click", handleSidebarToggle);
+        });
+    </script>
+    <script>
+        document.getElementById("toggleSidebar").addEventListener("click", () => {
+            document.getElementById("sidebar")?.classList.toggle("d-none");
         });
     </script>
 

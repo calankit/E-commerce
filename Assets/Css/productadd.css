@@ -1,95 +1,55 @@
  /* Global purple theme */
  body {
-    background-color: #f4eefa;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 0;
-    padding: 0;
-}
+     background-color: #f4eefa;
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+     margin: 0;
+     padding: 0;
+ }
 
-.thm {
-    color: #6a0dad;
-}
+ .thm {
+     color: #6a0dad;
+ }
 
-/* Purple buttons */
-.btn,
-button[type="submit"] {
-    background-color: #6a0dad !important;
-    border-color: #6a0dad !important;
-    color: white !important;
-    font-weight: 600;
-    transition: background-color 0.3s ease;
-}
+ /* Purple buttons */
+ .btn,
+ button[type="submit"] {
+     background-color: #6a0dad !important;
+     border-color: #6a0dad !important;
+     color: white !important;
+     font-weight: 600;
+     transition: background-color 0.3s ease;
+ }
 
-.btn:hover,
-button[type="submit"]:hover {
-    background-color: #4a0689 !important;
-    border-color: #4a0689 !important;
-    color: white !important;
-}
+ .btn:hover,
+ button[type="submit"]:hover {
+     background-color: #4a0689 !important;
+     border-color: #4a0689 !important;
+     color: white !important;
+ }
 
-/* Card styling */
-.card {
-    border-radius: 12px;
-    border: 2px solid #6a0dad;
-}
+ /* Card styling */
+ .card {
+     border-radius: 12px;
+     border: 2px solid #6a0dad;
+ }
 
-.card h2 {
-    color: #4a0689;
-}
+ .card h2 {
+     color: #4a0689;
+ }
 
-/* Form label color */
-label.form-label {
-    font-weight: 600;
-    color: #6a0dad;
-}
+ /* Form label color */
+ label.form-label {
+     font-weight: 600;
+     color: #6a0dad;
+ }
 
-/* Select2 purple theme */
-.select2-container--default .select2-selection--single {
-    border: 1.5px solid #6a0dad;
-    border-radius: 5px;
-    height: 40px;
-}
+ /* Select2 fix */
+ .select2-container {
+   
+     z-index: 3000;
+ }
 
-.select2-container--default .select2-selection--single .select2-selection__rendered {
-    color: #4a0689;
-    line-height: 40px;
-    padding-left: 12px;
-}
-
-.select2-container--default .select2-selection--single .select2-selection__arrow {
-    height: 40px;
-    right: 8px;
-    color: #6a0dad;
-}
-
-/* Modal header */
-.modal-header {
-    background-color: #6a0dad;
-    color: white;
-    font-weight: 700;
-    border-bottom: none;
-}
-
-/* Modal footer buttons */
-.modal-footer .btn.thm {
-    background-color: #6a0dad;
-    color: white;
-    font-weight: 600;
-}
-
-/* Z-index fixes for Select2 dropdown */
-.select2-container {
-    z-index: 1050 !important;
-    /* Bootstrap modals z-index is 1050 */
-}
-
-.select2-dropdown {
-    z-index: 1051 !important;
-}
-
-/* Responsive tweaks */
-@media (max-width: 767.98px) {
-    .main-content {
-        padding: 1rem !important;
-    }
-}
+ .select2-dropdown {
+     z-index: 3000 !important;
+     /* form ke andar hi rahega */
+ }
