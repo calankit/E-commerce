@@ -71,7 +71,9 @@
           window.location.href = "../../index.php";
         }, 2000);
       } else {
-        window.location.href = "/opt/lampp/htdocs/E-Commerce-Admin-Panel/Sidebar Items/Admin-Login/404.php";
+        window.location.href = "404.php";
+
+
       }
     });
   </script>

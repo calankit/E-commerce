@@ -1,104 +1,95 @@
-/* Global */
-body {
+ /* Global purple theme */
+ body {
     background-color: #f4eefa;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
     padding: 0;
 }
 
-/* Sidebar */
-.sidebar {
-    height: 100vh;
-    width: 220px;
-    background: #000;
-    color: white;
-    position: fixed;
-    top: 0;
-    left: 0;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    padding-top: 1rem;
-    z-index: 1000;
-}
-
-.sidebar-header {
-    text-align: center;
-    font-size: 1.5rem;
-    font-weight: 700;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid #fff;
-    margin-bottom: 1.5rem;
-    user-select: none;
-}
-
-.sidebar .nav-link {
-    color: #d6b3ff;
-    font-weight: 600;
-    padding: 1rem 1.5rem;
-    border-left: 4px solid transparent;
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.sidebar .nav-link:hover {
-    background: #6a0dad;
-    color: white;
-    border-left: 4px solid white;
-}
-
-.sidebar .nav-link.active {
-    background: #7f33f0;
-    color: white;
-    border-left: 4px solid white;
-}
-
-.sidebar .nav-item .collapse .nav-link {
-    padding-left: 2.5rem;
-}
-
-/* Main Content */
-.main-content {
-    margin-left: 220px; /* same as sidebar width */
-    padding: 2rem;
-    background-color: #f4eefa;
-    min-height: 100vh;
-}
-.thm{
+.thm {
     color: #6a0dad;
-
 }
-.btn{
+
+/* Purple buttons */
+.btn,
+button[type="submit"] {
     background-color: #6a0dad !important;
-    color: #6a0dad;
-
+    border-color: #6a0dad !important;
+    color: white !important;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
 }
+
+.btn:hover,
+button[type="submit"]:hover {
+    background-color: #4a0689 !important;
+    border-color: #4a0689 !important;
+    color: white !important;
+}
+
+/* Card styling */
 .card {
-    border-radius: 10px;
+    border-radius: 12px;
+    border: 2px solid #6a0dad;
 }
 
-.card-header {
-    font-size: 1.25rem;
+.card h2 {
+    color: #4a0689;
+}
+
+/* Form label color */
+label.form-label {
+    font-weight: 600;
+    color: #6a0dad;
+}
+
+/* Select2 purple theme */
+.select2-container--default .select2-selection--single {
+    border: 1.5px solid #6a0dad;
+    border-radius: 5px;
+    height: 40px;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #4a0689;
+    line-height: 40px;
+    padding-left: 12px;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 40px;
+    right: 8px;
+    color: #6a0dad;
+}
+
+/* Modal header */
+.modal-header {
+    background-color: #6a0dad;
+    color: white;
+    font-weight: 700;
+    border-bottom: none;
+}
+
+/* Modal footer buttons */
+.modal-footer .btn.thm {
+    background-color: #6a0dad;
+    color: white;
     font-weight: 600;
 }
 
-/* Sidebar Scrollbar Styling */
-.sidebar {
-    scrollbar-width: thin;
-    scrollbar-color: #6a0dad transparent;
-    /* For Firefox */
+/* Z-index fixes for Select2 dropdown */
+.select2-container {
+    z-index: 1050 !important;
+    /* Bootstrap modals z-index is 1050 */
 }
 
-/* For Chrome, Edge, Safari */
-.sidebar::-webkit-scrollbar {
-    width: 8px;
+.select2-dropdown {
+    z-index: 1051 !important;
 }
 
-.sidebar::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.sidebar::-webkit-scrollbar-thumb {
-    background-color: #6a0dad;
-    border-radius: 10px;
+/* Responsive tweaks */
+@media (max-width: 767.98px) {
+    .main-content {
+        padding: 1rem !important;
+    }
 }

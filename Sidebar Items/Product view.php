@@ -17,7 +17,7 @@
 <body>
     <!-- Toggle button for mobile -->
     <nav class="navbar navbar-light bg-light d-md-none px-3">
-        <button class="btn btn-outline-dark" id="toggleSidebar">
+        <button class="btn thm" id="toggleSidebar">
             <i class="bi bi-list"></i> Menu
         </button>
     </nav>
@@ -30,7 +30,7 @@
         <div class="main-content p-4 w-100 mt-3">
             <h2 class="fw-bold">Product List</h2>
             <div class="d-flex justify-content-end mb-3">
-                <a href="./Product add.html" class="btn fw-bold thm text-light">Add New Product</a>
+                <a href="../Sidebar Items/Product add.php" class="btn fw-bold thm text-light">Add New Product</a>
             </div>
 
             <div class="table-responsive">
@@ -89,8 +89,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary">Save Changes</button>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn thm">Save Changes</button>
+                    <button type="button" class="btn thm" data-bs-dismiss="modal">Cancel</button>
                 </div>
             </form>
         </div>
@@ -137,8 +137,13 @@
           <td>${product.desc}</td>
           <td>
            
-            <button class="btn btn-sm  me-2 text-light" onclick="openEditModal(${index})">Edit</button>
-            <button class="btn btn-sm  text-light" onclick="deleteProduct(${index})">Delete</button>
+          <button class="btn btn-sm me-2 mt-2 text-light thm" onclick="openEditModal(${index})" title="Edit">
+  <i class="bi bi-pencil-square"></i>
+</button>
+<button class="btn btn-sm text-light thm mt-2" onclick="deleteProduct(${index})" title="Delete">
+  <i class="bi bi-trash"></i>
+</button>
+
           </td>
         </tr>`;
                 tbody.insertAdjacentHTML("beforeend", row);
@@ -201,6 +206,17 @@
         document.getElementById("toggleSidebar").addEventListener("click", function() {
             document.getElementById("sidebar").classList.toggle("d-none");
         });
+    </script>
+    <script>
+        document.getElementById("toggleSidebar").addEventListener("click", function() {
+            document.getElementById("sidebar").classList.toggle("d-none");
+        });
+
+        function logout() {
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = "../Sidebar Items/Admin-Login/login.php";
+        }
     </script>
 </body>
 

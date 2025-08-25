@@ -39,41 +39,47 @@
             <div class="row mb-4">
                 <!-- Orders Card -->
                 <div class="col-md-4 mb-3">
-                    <div class="card shadow-sm card-purple h-100">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <div>
-                                <h6 class="card-title text-uppercase mb-2">Total Orders</h6>
-                                <h3 class="card-value mb-0 thms" id="totalOrders">0</h3>
+                    <a href="../E-Commerce-Admin-Panel/Sidebar Items/orderview.php" class="text-decoration-none">
+                        <div class="card shadow-sm card-purple h-100">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="card-title text-uppercase mb-2">Total Orders</h6>
+                                    <h3 class="card-value mb-0 thms" id="totalOrders">0</h3>
+                                </div>
+                                <i class="bi bi-cart-check-fill fs-2 thms"></i>
                             </div>
-                            <i class="bi bi-cart-check-fill fs-2 thms"></i>
                         </div>
-                    </div>
+                    </a>
                 </div>
 
                 <!-- Products Card -->
                 <div class="col-md-4 mb-3">
-                    <div class="card shadow-sm card-purple h-100">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <div>
-                                <h6 class="card-title text-uppercase mb-2">Total Products</h6>
-                                <h3 class="card-value mb-0 thms" id="totalProducts">0</h3>
+                    <a href="../E-Commerce-Admin-Panel/Sidebar Items/Product view.php" class="text-decoration-none">
+                        <div class="card shadow-sm card-purple h-100">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="card-title text-uppercase mb-2">Total Products</h6>
+                                    <h3 class="card-value mb-0 thms" id="totalProducts">0</h3>
+                                </div>
+                                <i class="bi bi-box-seam-fill fs-2 thms"></i>
                             </div>
-                            <i class="bi bi-box-seam-fill fs-2 thms"></i>
                         </div>
-                    </div>
+                    </a>
                 </div>
 
                 <!-- Workers Card -->
                 <div class="col-md-4 mb-3">
-                    <div class="card shadow-sm card-purple h-100">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <div>
-                                <h6 class="card-title text-uppercase mb-2">Total Workers</h6>
-                                <h3 class="card-value mb-0 thms" id="totalWorkers">0</h3>
+                    <a href="../E-Commerce-Admin-Panel/Sidebar Items/workerview.php" class="text-decoration-none">
+                        <div class="card shadow-sm card-purple h-100">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="card-title text-uppercase mb-2">Total Workers</h6>
+                                    <h3 class="card-value mb-0 thms" id="totalWorkers">0</h3>
+                                </div>
+                                <i class="bi bi-people-fill fs-2 thms"></i>
                             </div>
-                            <i class="bi bi-people-fill fs-2 thms"></i>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </div>
 

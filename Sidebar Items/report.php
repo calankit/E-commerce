@@ -11,13 +11,12 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="../Assets/Css/report.css"
-</head>
+    <link rel="stylesheet" href="../Assets/Css/report.css" </head>
 
 <body>
     <!-- Toggle button for mobile -->
     <nav class="navbar navbar-light bg-light d-md-none px-3">
-        <button class="btn btn-outline-dark" id="toggleSidebar">
+        <button class="btn thm" id="toggleSidebar">
             <i class="bi bi-list"></i> Menu
         </button>
     </nav>
@@ -105,12 +104,22 @@
 
     <!-- Sidebar Toggle Script -->
 
-        <script>
+    <script>
         document.getElementById("toggleSidebar").addEventListener("click", function() {
             document.getElementById("sidebar").classList.toggle("d-none");
         });
     </script>
+  <script>
+        document.getElementById("toggleSidebar").addEventListener("click", function() {
+            document.getElementById("sidebar").classList.toggle("d-none");
+        });
 
+        function logout() {
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = "../Sidebar Items/Admin-Login/login.php";
+        }
+    </script>
 </body>
 
 </html>

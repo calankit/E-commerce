@@ -1,0 +1,18 @@
+.thm {
+    background-color: purple;
+    color: white;
+    border: none;
+}
+.thm:hover {
+    background-color: #6a0dad;
+    color: #fff;
+}
+.text-purple {
+    color: purple;
+}
+
+
+.main-content {
+    padding: 20px;
+    width: 100%;
+}

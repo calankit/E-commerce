@@ -1,118 +1,88 @@
+<!-- File: order-view.php -->
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Order View</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Order Management - Purple Theme</title>
 
-    <!-- Bootstrap CSS -->
+    <!-- Bootstrap & DataTables CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
-    <!-- DataTables CSS -->
     <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="../../Assets/Css/orderview.css" />
+    <link href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../Assets/Css/orderview.css">
+
+
 </head>
 
 <body>
-    <!-- Toggle button for mobile -->
+    <!-- Mobile toggle for sidebar -->
     <nav class="navbar navbar-light bg-light d-md-none px-3">
-        <button class="btn btn-outline-dark" id="toggleSidebar">
+        <button class="btn thm" id="toggleSidebar">
             <i class="bi bi-list"></i> Menu
         </button>
     </nav>
 
-    <div class="d-flex">
-        <!-- Sidebar Include -->
+    <div class="d-flex flex-nowrap">
+        <!-- Sidebar include -->
         <?php include("../Common/sidebar.php"); ?>
 
-
-        <!-- Main Content -->
-        <div class="main-content flex-grow-1 shadow bg-light p-4" style="min-height: 100vh;">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2>Orders</h2>
-                <div>
-                    <select id="filterType" class="form-select d-inline w-auto me-2">
-                        <option value="all">All</option>
-                        <option value="day">Today</option>
-                        <option value="week">This Week</option>
-                        <option value="month">This Month</option>
-                        <option value="year">This Year</option>
-                    </select>
-                    <button class="btn thm text-light" data-bs-toggle="modal" data-bs-target="#addOrderModal">
-                        <i class="bi bi-plus-circle me-1"></i> Add Order
-                    </button>
-                </div>
+        <!-- Main Content Area -->
+        <div class="main-content container-fluid">
+            <div class="d-flex justify-content-between flex-wrap align-items-center mb-3">
+                <h3 class="text-purple">Orders</h3>
+                <button class="btn thm" data-bs-toggle="modal" data-bs-target="#addOrderModal">
+                    <i class="bi bi-plus-circle"></i> Add Order
+                </button>
             </div>
 
             <div class="table-responsive">
-                <table id="ordersTable" class="table table-bordered table-striped table-hover">
-                    <thead>
+                <table id="ordersTable" class="table table-bordered table-hover w-100">
+                    <thead class="table-light">
                         <tr>
-                            <th>#</th>
-                            <th>Customer</th>
                             <th>Order ID</th>
-                            <th>Items</th>
-                            <th>Total (₹)</th>
-                            <th>Status</th>
+                            <th>Customer ID</th>
                             <th>Date</th>
                         </tr>
                     </thead>
                     <tbody id="orderTableBody"></tbody>
-                    <tfoot>
-                        <tr>
-                            <th colspan="4" class="text-end">Filtered Sales Total:</th>
-                            <th colspan="3" id="totalSales" class="fw-bold text-success">₹0</th>
-                        </tr>
-                    </tfoot>
                 </table>
             </div>
         </div>
     </div>
 
-    <!-- Logout Modal -->
-    <div class="modal fade" id="logoutModal">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Confirm Logout</h5>
-                    <button class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">Are you sure you want to logout?</div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button class="btn btn-danger" onclick="handleLogout()">Logout</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Add Order Modal -->
-    <div class="modal fade" id="addOrderModal">
-        <div class="modal-dialog">
+    <!-- Modal: Add Order -->
+    <div class="modal fade" id="addOrderModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <form id="addOrderForm">
                     <div class="modal-header">
-                        <h5 class="modal-title">Add New Order</h5>
-                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                        <h5 class="modal-title">Add Order</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
-                        <div class="mb-3"><label class="form-label">Customer Name</label><input type="text" class="form-control" id="customerName" required></div>
-                        <div class="mb-3"><label class="form-label">Order ID</label><input type="text" class="form-control" id="orderId" required></div>
-                        <div class="mb-3"><label class="form-label">Items</label><input type="text" class="form-control" id="items" required></div>
-                        <div class="mb-3"><label class="form-label">Total (₹)</label><input type="number" class="form-control" id="total" required></div>
                         <div class="mb-3">
-                            <label class="form-label">Status</label>
-                            <select class="form-select" id="status" required>
-                                <option value="Delivered">Delivered</option>
-                                <option value="Shipped">Shipped</option>
-                                <option value="Pending">Pending</option>
-                            </select>
+                            <label for="customerName" class="form-label">Customer Name</label>
+                            <input type="text" class="form-control" id="customerName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="OrderId" class="form-label">Order ID</label>
+                            <input type="text" class="form-control" id="OrderId" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="orderDate" class="form-label">Order Date & Time</label>
+                            <input type="datetime-local" class="form-control" id="orderDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Select Items</label>
+                            <div id="itemCheckboxList" class="row row-cols-1 row-cols-md-2 g-2"></div>
                         </div>
                     </div>
-                    <div class="modal-footer"><button type="submit" class="btn btn-success">Add Order</button></div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn thm">Save Order</button>
+                    </div>
                 </form>
             </div>
         </div>
@@ -120,113 +90,181 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
     <script>
-        function handleLogout() {
-            localStorage.clear();
-            window.location.href = "../../login.html";
-        }
-
-        function isInRange(date, filter) {
-            const now = new Date();
-            const d = new Date(date);
-
-            if (filter === "day") {
-                return d.toDateString() === now.toDateString();
+        // ---------------------------------------
+        // 📦 Available Items (Static)
+        // ---------------------------------------
+        const availableItems = [{
+                itemName: "Item A",
+                price: 100
+            },
+            {
+                itemName: "Item B",
+                price: 150
+            },
+            {
+                itemName: "Item C",
+                price: 200
+            },
+            {
+                itemName: "Item D",
+                price: 250
             }
-            if (filter === "week") {
-                const firstDay = new Date(now.setDate(now.getDate() - now.getDay()));
-                const lastDay = new Date(firstDay);
-                lastDay.setDate(firstDay.getDate() + 6);
-                return d >= firstDay && d <= lastDay;
-            }
-            if (filter === "month") {
-                return d.getMonth() === new Date().getMonth() && d.getFullYear() === new Date().getFullYear();
-            }
-            if (filter === "year") {
-                return d.getFullYear() === new Date().getFullYear();
-            }
-            return true;
-        }
+        ];
 
-        function renderOrders() {
-            const orders = JSON.parse(localStorage.getItem('orders')) || [];
-            const filterType = document.getElementById('filterType').value;
-            const tbody = document.getElementById('orderTableBody');
-            let total = 0;
-            tbody.innerHTML = '';
+        // ---------------------------------------
+        // 🗂️ Load Orders from LocalStorage
+        // ---------------------------------------
+        let orders = JSON.parse(localStorage.getItem("orders") || "[]");
 
-            const filtered = orders.filter(order => isInRange(order.date, filterType));
+        // ---------------------------------------
+        // 📋 Render Items as Checkboxes
+        // ---------------------------------------
+        function renderItemCheckboxes() {
+            const container = document.getElementById("itemCheckboxList");
+            container.innerHTML = "";
 
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-danger">No orders found</td></tr>`;
-            } else {
-                filtered.forEach((order, index) => {
-                    total += parseFloat(order.total || 0);
-                    tbody.innerHTML += `
-            <tr>
-              <td>${index + 1}</td>
-              <td>${order.customer}</td>
-              <td>${order.orderId}</td>
-              <td>${order.items}</td>
-              <td>₹${order.total}</td>
-              <td><span class="badge ${order.status === 'Delivered' ? 'bg-success' : order.status === 'Shipped' ? 'bg-primary' : 'bg-warning text-dark'}">${order.status}</span></td>
-              <td>${new Date(order.date).toLocaleDateString()}</td>
-            </tr>`;
-                });
-            }
-
-            document.getElementById('totalSales').textContent = `₹${total.toLocaleString()}`;
-
-            if ($.fn.DataTable.isDataTable('#ordersTable')) {
-                $('#ordersTable').DataTable().destroy();
-            }
-
-            $('#ordersTable').DataTable({
-                paging: false,
-                searching: true,
-                ordering: true,
-                lengthChange: false,
-                info: false,
-                language: {
-                    search: "_INPUT_",
-                    searchPlaceholder: "Search orders..."
-                }
+            availableItems.forEach((item, index) => {
+                container.innerHTML += `
+                <div class="form-check col">
+                    <input class="form-check-input" type="checkbox" value="${item.itemName}|${item.price}" id="item${index}">
+                    <label class="form-check-label" for="item${index}">${item.itemName} - ₹${item.price}</label>
+                </div>`;
             });
         }
 
-        document.getElementById('addOrderForm').addEventListener('submit', function(e) {
+        // ---------------------------------------
+        // 📊 DataTable Instance
+        // ---------------------------------------
+        let dataTableInstance = null;
+
+        // ---------------------------------------
+        // 🧾 Render Orders in Table
+        // ---------------------------------------
+        function renderOrders() {
+            const tbody = document.getElementById("orderTableBody");
+            tbody.innerHTML = "";
+
+            orders.forEach(order => {
+                const orderLink = `<a href="order-detail.php?orderId=${order.orderId}" class="text-decoration-none thms">${order.orderId}</a>`;
+                tbody.innerHTML += `
+                <tr>
+                    <td>${orderLink}</td>
+                    <td>${order.OrderId}</td>
+                    <td>${new Date(order.orderDate).toLocaleString()}</td>
+                </tr>`;
+            });
+
+            // First-time initialization of DataTable
+            if (!dataTableInstance) {
+                dataTableInstance = $("#ordersTable").DataTable({
+                    responsive: true,
+                    paging: false,
+                    searching: false,
+                    info: false,
+                    lengthChange: false
+                });
+            } else {
+                // Update existing table
+                dataTableInstance.clear();
+
+                $("#orderTableBody tr").each(function() {
+                    const row = [];
+                    $(this).find("td").each(function() {
+                        row.push($(this).html());
+                    });
+                    dataTableInstance.row.add(row);
+                });
+
+                dataTableInstance.draw();
+            }
+        }
+
+        // ---------------------------------------
+        // 📝 Handle Form Submission
+        // ---------------------------------------
+        function handleFormSubmit(e) {
             e.preventDefault();
+
+            const customerName = document.getElementById("customerName").value.trim();
+            const OrderId = document.getElementById("OrderId").value.trim();
+            const orderDate = document.getElementById("orderDate").value;
+
+            const selectedItems = Array.from(
+                document.querySelectorAll("#itemCheckboxList input:checked")
+            ).map(input => {
+                const [itemName, itemPrice] = input.value.split("|");
+                return {
+                    itemName,
+                    itemPrice: parseFloat(itemPrice)
+                };
+            });
+
+            // Validation
+            if (!customerName || !OrderId || !orderDate || selectedItems.length === 0) {
+                alert("Please fill all fields and select at least one item.");
+                return;
+            }
+
+            // Create new order object
             const newOrder = {
-                customer: document.getElementById('customerName').value.trim(),
-                orderId: document.getElementById('orderId').value.trim(),
-                items: document.getElementById('items').value.trim(),
-                total: document.getElementById('total').value.trim(),
-                status: document.getElementById('status').value,
-                date: new Date().toISOString()
+                orderId: "ORD" + Math.floor(Math.random() * 1000000),
+                customerName,
+                OrderId,
+                orderDate,
+                status: "Pending",
+                items: selectedItems
             };
 
-            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            // Add to orders array & localStorage
             orders.push(newOrder);
-            localStorage.setItem('orders', JSON.stringify(orders));
+            localStorage.setItem("orders", JSON.stringify(orders));
 
-            bootstrap.Modal.getInstance(document.getElementById('addOrderModal')).hide();
-            this.reset();
+            // Reset form
+            e.target.reset();
+
+            // Close modal
+            const modalEl = document.getElementById("addOrderModal");
+            const modalInstance = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+            modalInstance.hide();
+
+            // Remove modal backdrop manually
+            document.body.classList.remove("modal-open");
+            document.querySelectorAll(".modal-backdrop").forEach(el => el.remove());
+
+            // Re-render updated orders
             renderOrders();
-        });
+        }
 
-        document.getElementById('filterType').addEventListener('change', renderOrders);
+        // ---------------------------------------
+        // 📱 Toggle Sidebar (Mobile)
+        // ---------------------------------------
+        function handleSidebarToggle() {
+            const sidebar = document.getElementById("sidebar");
+            if (sidebar) sidebar.classList.toggle("d-none");
+        }
 
-        document.addEventListener('DOMContentLoaded', renderOrders);
-    </script>
-    <script>
-        document.getElementById("toggleSidebar").addEventListener("click", function() {
-            document.getElementById("sidebar").classList.toggle("d-none");
+        // ---------------------------------------
+        // 🚀 DOM Ready
+        // ---------------------------------------
+        document.addEventListener("DOMContentLoaded", () => {
+            renderItemCheckboxes();
+            renderOrders();
+
+            // Form submit handler
+            document.getElementById("addOrderForm").addEventListener("submit", handleFormSubmit);
+
+            // Sidebar toggle handler
+            document.getElementById("toggleSidebar").addEventListener("click", handleSidebarToggle);
         });
     </script>
+
+
+
 </body>
 
 </html>

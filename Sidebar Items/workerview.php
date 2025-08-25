@@ -17,7 +17,7 @@
 <body>
     <!-- Toggle button for mobile -->
     <nav class="navbar navbar-light bg-light d-md-none px-3">
-        <button class="btn btn-outline-dark" id="toggleSidebar">
+        <button class="btn thm" id="toggleSidebar">
             <i class="bi bi-list"></i> Menu
         </button>
     </nav>
@@ -128,7 +128,7 @@
                         <td>${w.role}</td>
                         <td>${w.phone}</td>
                         <td>
-                            <button class="btn btn-sm thm text-light me-1" onclick="editWorker(${i})">
+                            <button class="btn btn-sm thm text-light my-2 me-1" onclick="editWorker(${i})">
                                 <i class="bi bi-pencil-square"></i>
                             </button>
                             <button class="btn btn-sm thm text-light" onclick="deleteWorker(${i})">
@@ -184,10 +184,16 @@
 
         window.onload = renderWorkers;
     </script>
-    <script>
+  <script>
         document.getElementById("toggleSidebar").addEventListener("click", function() {
             document.getElementById("sidebar").classList.toggle("d-none");
         });
+
+        function logout() {
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = "../Sidebar Items/Admin-Login/login.php";
+        }
     </script>
 </body>
 

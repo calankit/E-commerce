@@ -58,17 +58,22 @@
         <a href="../../E-Commerce-Admin-Panel/Sidebar Items/discount.php" class="nav-link">
             <i class="bi bi-tags me-2"></i> Discounts
         </a>
+        <!-- category -->
+        <a href="../../E-Commerce-Admin-Panel/Sidebar Items/categorymaster.php" class="nav-link">
+            <i class="bi bi-tags me-2"></i> Catogry Master
+        </a>
+
 
         <!-- Logout -->
-        <button class="btn nav-link text-light d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#logoutModal">
+        <button class="btn nav-link text-light d-flex align-items-center w-100" data-bs-toggle="modal" data-bs-target="#logoutModal">
             <i class="bi bi-box-arrow-left me-2"></i> Logout
         </button>
 
         <!-- Footer -->
         <div class="fixed-bottom pt-3 thms mb-4 ">
-            <hr class="w-15 line">
-            <h6 class="fw-bold text-light mx-5">Admin Logged In</h6>
-            <hr class="thm" />
+            <div>____________________________</div>
+            <h6 class="fw-bold text-light mx-5 mt-2">Admin Logged In</h6>
+           <div>____________________________</div>
         </div>
     </div>
     <!-- Logout Modal -->
@@ -96,6 +101,12 @@
         document.getElementById("toggleSidebar").addEventListener("click", function() {
             document.getElementById("sidebar").classList.toggle("d-none");
         });
+
+        function logout() {
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = "../Sidebar Items/Admin-Login/login.php";
+        }
     </script>
 
 </body>
